@@ -48,10 +48,10 @@ tr[data-go]{cursor:pointer}tr[data-go]:hover td{background:#e7f9f4}td:last-child
 </style>
 <div id=scope></div>
 <div id=panel>
-<div class=flex><div><small class=eyebrow>TORRE A1 &nbsp; / &nbsp; PISOS 1–3</small><h2>Obra gruesa por tipología</h2></div><span class=flag>Cubicación preliminar</span></div>
+<div class=flex><div><small class=eyebrow>TORRE A1 &nbsp; / &nbsp; PISOS 1–4</small><h2>Obra gruesa por tipología</h2></div><span class=flag>Cubicación preliminar</span></div>
 <small>PL-002 · Rev. 2 &nbsp; / &nbsp; Modelo publicado · 276 elementos &nbsp; / &nbsp; Corte 15 dic 2026</small>
-<div class=filters><label>Piso<select id=fl><option value="">Todos</option><option value="1">N1</option><option value="2">N2</option><option value="3">N3</option></select></label><label>Tipología<select id=ty></select></label><label>Depto.<select id=ap></select></label></div>
-<div class="card hero"><div class=flex><div><small id=caption></small><b id=grand></b></div><button id=show3>Ver en 3D</button></div><div id=stats></div></div>
+<div class=filters><label>Piso<select id=fl><option value="">Todos</option><option value="1">N1</option><option value="2">N2</option><option value="3">N3</option><option value="4">N4</option></select></label><label>Tipología<select id=ty></select></label><label>Depto.<select id=ap></select></label></div>
+<div class="card hero"><div class=flex><div><small id=caption></small><b id=grand></b></div><button id=show3>Ver en 3D</button></div><div id=stats></div></div><small id=n4note style="margin:0 0 12px">N4 · Distribución de referencia de N3. Los volúmenes provienen de la geometría de N4.</small>
 <div class=split><div class=card><div class=flex><h3>Planta por departamento</h3><button id=all>Restablecer</button></div><div id=map></div><small>Toca una unidad para consultar su cubicación. En gris se muestran los sectores fuera de la selección. Límites estimados por ejes.</small></div>
 <div class=card><div class=flex><h3>Avance por partida</h3><button id=importTxt>Leer Terreno.txt</button><input type=file id=txt accept=".txt,text/plain" hidden></div>
 <div id=progress></div><small id=msg>Sin registro cargado. El TXT se procesa solo en este dispositivo.</small><button id=forget hidden>Quitar registro</button></div></div>
@@ -59,9 +59,9 @@ tr[data-go]{cursor:pointer}tr[data-go]:hover td{background:#e7f9f4}td:last-child
 <details class=card><summary>Elementos de Revit y aporte por código</summary><p>La columna «Aporte» incluye solo la fracción dentro de la selección. Los estados y fechas pertenecen a la pieza completa.</p><div class=tbl id=pieces></div></details>
 <details class=card open><summary>Control de losas y radier · m³</summary><div id=balance class=tbl></div><p>El saldo incluye otros departamentos no seleccionados, espacios comunes y usos no residenciales. El adicional ya forma parte del total físico de cada piso. No se vuelve a sumar al modelo.</p></details>
 <details class=card><summary>Alcance, método y datos pendientes</summary>
-<p>Fuente: <a href="./">visor inicial de A1</a> y planta de arquitectura 2021-ARQ-PL-002 Rev. 2. Los 29 departamentos corresponden a los rótulos de N1 a N3. Se excluyen locales, núcleo, circulaciones, fundaciones, escaleras y niveles sin planta. A1-108 conserva DISC, con programa por confirmar. El plano no identifica 109 como vivienda.</p>
+<p>Fuente: <a href="./">visor inicial de A1</a> y planta de arquitectura 2021-ARQ-PL-002 Rev. 2. De los 39 departamentos, 29 corresponden a los rótulos de N1 a N3. Para 401–410 se adoptan las tipologías y los límites de N3. Se usan los muros, las vigas y la losa de piso del catálogo N4. Se excluyen locales, núcleo, circulaciones, fundaciones, escaleras y niveles superiores a N4. A1-108 conserva DISC, con programa por confirmar. El plano no identifica 109 como vivienda.</p>
 <p>Se alinearon ejes A–O y 1–8 con la geometría estructural. Se proyectaron polígonos por ejes medianeros y quiebres de pasillo. La fracción se calcula integrando las caras trianguladas dentro de cada sector y normalizando al volumen del elemento publicado. Se consideran los cambios de espesor y vacíos de la malla. El modelo original permanece entero.</p>
-<p>Los muros y vigas se imputan por volumen dentro del sector y por nivel de catálogo, incluidas las porciones bajo cota cero de las piezas N1. Las medianeras se reparten al eje. La vista 3D del sector recorta gráficamente las caras, sin crear piezas de Revit. Los m³ de piso incluyen radier en N1 y losa en N2 y N3. La superficie municipal no se usa para calcular el volumen.</p>
+<p>Los muros y vigas se imputan por volumen dentro del sector y por nivel de catálogo, incluidas las porciones bajo cota cero de las piezas N1. Las medianeras se reparten al eje. La vista 3D del sector recorta gráficamente las caras, sin crear piezas de Revit. Los m³ de piso incluyen radier en N1 y losa en N2, N3 y N4. La superficie municipal no se usa para calcular el volumen.</p>
 <p>Los límites requieren validación con el RVT de programación de 326 registros. Esta versión no acredita avance de obra ni sirve como estado de pago. Revisar especialmente locales, DISC, vigas de fundación y muros compartidos. La suma de cifras visibles puede diferir por redondeo.</p>
 <p>Terreno.txt admite una línea por fecha, partida y código, por ejemplo <code>15/12/2026 H A1-N1-VI-1-001</code>. Solo se computan coincidencias del catálogo. H° se mide en m³, F° y M° por cantidad de códigos con registro. No hay pesos de acero ni superficies de moldaje publicados.</p>
 </details></div>
@@ -259,12 +259,12 @@ function integrate(buf,rects,out){
 function compute(){
  const D=17.00913,E=22.85913,H=31.23913,I=34.77913,K=43.15913,C=15.36913,L=44.79913,B=6.75938,U=7.37938,V=6.13938
  const zones=[[[E,-1,27.44913,V],[27.44913,-1,H,5.31938]],[[D,-1,E,V]],[[7,-1,C,B],[C,-1,D,V]],[[7,B,C,14],[C,U,D,14]],[[D,U,E,14]],[[E,8.19938,26.64913,14],[26.64913,U,H,14]],[[I,U,K,14]],[[K,U,L,14],[L,B,53,14]],[[K,-1,L,V],[L,-1,53,B]],[[I,-1,K,V]]]
- for(let f of [1,2,3]){
+ for(let f of [1,2,3,4]){
  let types=f===1?'B2.2 A1 F1 F1 A1 B2.1 B2B.1 DISC - B2B.2':'B2.3 A1 F1 F1 A1 B2.1 B2B.1 F0 F1 B2B.3'
  types.split(' ').forEach((t,i)=>{if(t!=='-')units.push({f,t,id:100*f+i+1,rect:zones[i],parts:[]})})
  }
  for(let r of rows){
- if(!kind[r.Tipo]||!['N1','N2','N3'].includes(r.Nivel))continue
+ if(!kind[r.Tipo]||!['N1','N2','N3','N4'].includes(r.Nivel))continue
  const g=mesh[r.UniqueId],whole=integrate(g,[null]);if(!(whole>0)||!r.v)throw Error(r.Codigo)
  let assigned=0
  for(let u of units.filter(u=>'N'+u.f===r.Nivel)){
@@ -323,7 +323,7 @@ function refresh(){
  $('caption').textContent=(a.length===1?'Depto. '+a[0].id+' · '+a[0].t:a.length+' departamentos')+' · H° modelado'
  $('grand').textContent=vol(total)
  $('stats').innerHTML=['Muros','Vigas','+ '+(a.every(u=>u.f===1)?'Radier':a.every(u=>u.f>1)?'Losa':'Losa / radier')].map((k,i)=>'<div><small>'+k+'</small><b>'+vol([mu,vi,lo][i])+'</b></div>').join('')
- $('map').innerHTML=unique(a.map(u=>u.f)).map(diagram).join('')
+ $('n4note').hidden=!a.some(u=>u.f===4);  $('map').innerHTML=unique(a.map(u=>u.f)).map(diagram).join('')
  $('progress').innerHTML=['H','F','M'].map((k,i)=>{
  let ok=p.filter(x=>status(x.r,k)),v=i?ok.length:sum(ok,x=>x.v),n=i?p.length:total
  return '<div><div class=flex><b>'+['Hormigón','Fierro','Moldaje'][i]+'</b><small>'+(log?(i?v+' de '+n+' códigos':vol(v))+' · '+(100*v/n).toFixed(1).replace('.',',')+' %':'Sin datos')+'</small></div><i><span style="width:'+(log?v/n*100:0)+'%;background:'+['#00a27c','#9953ce','#ee872c'][i]+'"></span></i></div>'
@@ -375,10 +375,10 @@ $('panel').addEventListener('click',e=>{
 })
 $('panel').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.go)e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
 $('csv').onclick=()=>{
- let lines=[['Torre','Piso','Depto','Tipologia','Muros m3','Vigas m3','Losa o radier m3','Total m3','H registrado m3','F codigos','M codigos']]
+ let lines=[['Torre','Piso','Depto','Tipologia','Muros m3','Vigas m3','Losa o radier m3','Total m3','H registrado m3','F codigos','M codigos','Planta de referencia']]
  for(let u of selection){
  let p=u.parts
- lines.push(['A1','N'+u.f,u.id,u.t,...totals([u]).map(d3),...['H','F','M'].map(k=>!log?'':k==='H'?d3(sum(p,x=>status(x.r,k)?x.v:0)):p.filter(x=>status(x.r,k)).length)])
+ lines.push(['A1','N'+u.f,u.id,u.t,...totals([u]).map(d3),...['H','F','M'].map(k=>!log?'':k==='H'?d3(sum(p,x=>status(x.r,k)?x.v:0)):p.filter(x=>status(x.r,k)).length),u.f===4?'N3 (referencial)':'N'+u.f])
  }
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
  a.download='A1_Obra_gruesa_preliminar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
